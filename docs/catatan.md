@@ -31,3 +31,5 @@
 - [Bot API Telegram, getUpdates](https://core.telegram.org/bots/api#getupdates)
 - [Web app di Apps Script](https://developers.google.com/apps-script/guides/web)
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
+
+Videonya: [episode 4 seri ESP32 + AI](https://youtu.be/bnk99pAUzaA).
