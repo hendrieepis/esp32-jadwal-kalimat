@@ -107,7 +107,8 @@ void ikutiJadwal() {
   struct tm t;
   if (!getLocalTime(&t, 0)) return;  // jamnya belum diketahui
   int hari = (t.tm_wday + 6) % 7;    // Senin = 0
-  int sisa = sisaJadwal(jadwal, hari * SEHARI + t.tm_hour * 60 + t.tm_min);
+  int kini = hari * SEHARI + t.tm_hour * 60 + t.tm_min;
+  int sisa = sisaJadwal(jadwal, kini);
   if (sisa && !sedangJadwal) {
     nyalakan(max(1, sisa * 60 - t.tm_sec));
     Serial.printf("jadwal: nyala %d menit\n", sisa);
