@@ -172,7 +172,8 @@ void setup() {
   bool utuh = simpanan.isKey("jadwal") && simpanan.getBytes("jadwal", &lama, sizeof lama) == sizeof lama;
   if (utuh && lama.jumlah >= 0 && lama.jumlah <= JADWAL_TERBANYAK && !jadwalKelamaan(lama)) jadwal = lama;
   WiFi.begin(WIFI_NAMA, WIFI_SANDI);
-  configTzTime(ZONA, "id.pool.ntp.org", "pool.ntp.org");  // jam dari internet
+  setenv("TZ", ZONA, 1);
+  tzset();
   kotakPerintah = xQueueCreate(1, sizeof(Perintah));
   kotakBalasan = xQueueCreate(1, sizeof(Balasan));
   xTaskCreate(tungguPesan, "pesan", 12288, NULL, 1, NULL);
@@ -183,6 +184,7 @@ void loop() {
   static unsigned long terakhir = 0;
   if (tersambung != (WiFi.status() == WL_CONNECTED)) {
     tersambung = !tersambung;
+    if (tersambung) configTzTime(ZONA, "time.google.com", "pool.ntp.org");  // jam dari internet
     Serial.println(tersambung ? "Wi-Fi tersambung. Kirim pesan ke bot kalian." : "Wi-Fi terputus.");
   }
   Perintah p;
