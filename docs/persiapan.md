@@ -2,7 +2,7 @@
 
 | Barang | Keterangan |
 |---|---|
-| Papan relay ESP32-C6 | relay di pin 19 dan tombol BOOT di pin 9, sama seperti episode 1 sampai 3 |
+| Papan relay ESP32-C6 | relay di pin 19 dan tombol BOOT di pin 9, sama seperti episode 1, 3, dan 4 |
 | Kabel USB data | kabel yang cuma untuk mengisi daya tidak bisa dipakai |
 | Akun Telegram | untuk membuat bot, gratis |
 | Akun Google | untuk servernya, gratis |
@@ -17,7 +17,7 @@ Tipe ESP32 lain juga bisa, tapi `PIN_RELAY`, `PIN_TOMBOL`, dan isi `platformio.i
 | Keadaan kalian | Mulai dari |
 |---|---|
 | Baru mulai di episode ini | [langkah 1](langkah.md#1-ambil-programnya), kerjakan semuanya |
-| Alat episode 3 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-3), bot dan kartunya tidak perlu dibuat lagi |
+| Alat episode 4 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-4), bot dan kartunya tidak perlu dibuat lagi |
 
 ## Istilah yang akan muncul
 

@@ -167,7 +167,7 @@ Setiap pesan masuk, drafnya langsung dikosongkan. Jadi kalau kalian membuat jadw
 
 Menunggu pesan bisa sampai 20 detik. Kalau jadwalnya dihitung di tempat yang sama, kipasnya bisa terlambat. Jadi ada `tungguPesan` untuk bertanya ke server, dan `loop` untuk relay, tombol, dan jadwal.
 
-Yang boleh menggerakkan relay cuma `loop`. Penjelasan lengkapnya ada di [episode 3](https://hendrieepis.github.io/esp32-kipas-dari-kampus/cara-kerja/#kenapa-ada-dua-tugas-di-alat).
+Yang boleh menggerakkan relay cuma `loop`. Penjelasan lengkapnya ada di [episode 4](https://hendrieepis.github.io/esp32-kipas-dari-kampus/cara-kerja/#kenapa-ada-dua-tugas-di-alat).
 
 ## Menguji hitungannya di laptop
 

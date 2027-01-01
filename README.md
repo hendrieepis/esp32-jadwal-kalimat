@@ -25,4 +25,4 @@ node uji/uji_server.mjs                              # tanpa internet, tanpa kun
 DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # 39 kalimat, masing-masing 5 kali
 ```
 
-Video: [episode 4 seri ESP32 + AI](https://youtu.be/EgLeETz9Njw). Lanjutan dari [esp32-kipas-dari-kampus](https://github.com/hendrieepis/esp32-kipas-dari-kampus). Lisensi: [MIT](LICENSE).
+Video: [episode 5 seri ESP32 + AI](https://youtu.be/k4xm2Kd4yAg). Lanjutan dari [esp32-kipas-dari-kampus](https://github.com/hendrieepis/esp32-kipas-dari-kampus). Lisensi: [MIT](LICENSE).

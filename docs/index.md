@@ -15,7 +15,7 @@ Setelah itu alatnya jalan sendiri tiap minggu, **walaupun internetnya sedang mat
 
 ## Masalahnya: harus disuruh terus
 
-Di [episode 3](https://hendrieepis.github.io/esp32-kipas-dari-kampus/), kipasnya sudah bisa disuruh dari mana saja. Tapi tetap harus ada yang menyuruh, setiap malam.
+Di [episode 4](https://hendrieepis.github.io/esp32-kipas-dari-kampus/), kipasnya sudah bisa disuruh dari mana saja. Tapi tetap harus ada yang menyuruh, setiap malam.
 
 ## Cara yang sering dicoba
 

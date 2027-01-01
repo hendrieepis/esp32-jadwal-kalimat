@@ -32,4 +32,4 @@
 - [Web app di Apps Script](https://developers.google.com/apps-script/guides/web)
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 
-Videonya: [episode 4 seri ESP32 + AI](https://youtu.be/EgLeETz9Njw).
+Videonya: [episode 5 seri ESP32 + AI](https://youtu.be/k4xm2Kd4yAg).

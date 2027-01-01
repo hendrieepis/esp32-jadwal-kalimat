@@ -2,7 +2,7 @@
 
 Kerjakan berurutan. Tiap langkah ada tanda berhasilnya, jadi kalau macet, kalian tahu macetnya di mana.
 
-Alat episode 3 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-3).
+Alat episode 4 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-4).
 
 | Langkah | Hasilnya |
 |---|---|
@@ -234,14 +234,14 @@ Setelah jadwalnya dipakai, kalian masih bisa mengirim ini:
 
 **Jadwal baru menggantikan yang lama**, bukan ditambahkan. Mau dua waktu? Tulis dalam satu kalimat.
 
-## Jalan pintas dari episode 3
+## Jalan pintas dari episode 4
 
 Bot, kunci, nomor, dan kartunya dipakai lagi. Yang berubah cuma isi server dan program di alatnya.
 
 1. Ambil program episode ini seperti di [langkah 1](#1-ambil-programnya).
 2. Buka proyek kalian di [script.google.com](https://script.google.com/), hapus isi `Code.gs`, tempel semua isi `server/Kode.gs` yang baru, lalu tekan `Ctrl+S`.
 3. Klik **Deploy**, **Manage deployments**, lalu ikon pensil. Di **Version** pilih **New version**, lalu klik **Deploy**.
-4. Salin `include/secrets.h` dari folder episode 3 ke folder `include` yang baru.
+4. Salin `include/secrets.h` dari folder episode 4 ke folder `include` yang baru.
 5. **Upload**, lalu buka **Monitor**.
 
 **Jangan memakai New deployment.** Alamatnya jadi baru, sedangkan alat kalian masih mengetuk alamat yang lama.
