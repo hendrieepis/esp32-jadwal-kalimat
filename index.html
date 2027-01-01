@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Tutorial menjadwalkan kipas dengan kalimat bebas lewat Telegram. AI menulis jadwalnya sekali, ESP32-C6 yang menjalankannya" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-jadwal-kalimat/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Jadwal Kalimat Bebas</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Kenapa perlu";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/esp32-jadwal-kalimat/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Jadwal Kalimat Bebas
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kenapa perlu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#masalahnya-harus-disuruh-terus">Masalahnya: harus disuruh terus</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cara-yang-sering-dicoba">Cara yang sering dicoba</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idenya-seperti-jadwal-ronda">Idenya: seperti jadwal ronda</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#yang-akan-kalian-pelajari">Yang akan kalian pelajari</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Jadwal Kalimat Bebas</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Kenapa perlu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="sekali-ngomong-kipas-nurut-seminggu">Sekali ngomong, kipas nurut seminggu</h1>
+<p><img alt="Adit cukup menulis jadwal kipasnya sekali" src="gambar/jadwal-kalimat.png" /></p>
+<p>Jam sebelas malam kipasnya mati sendiri. Bangun, ketik "nyalain", tidur lagi. Besok malamnya begitu lagi. Padahal cukup ngomong sekali:</p>
+<blockquote>
+<p><strong>Kalian:</strong> tiap malam jam 10 nyalain, matiin pas subuh, tapi malam Minggu gak usah<br>
+<strong>Kipas:</strong> Jadwalnya begini?<br>
+- Senin, Selasa, Rabu, Kamis, Jumat, Minggu: 22.00 sampai 04.30 besoknya<br>
+Balas ya atau tidak.<br>
+<strong>Kalian:</strong> ya<br>
+<strong>Kipas:</strong> Jadwal dipakai. Kipas mati.</p>
+</blockquote>
+<p>Setelah itu alatnya jalan sendiri tiap minggu, <strong>walaupun internetnya sedang mati</strong>.</p>
+<h2 id="masalahnya-harus-disuruh-terus">Masalahnya: harus disuruh terus</h2>
+<p>Di <a href="https://hendrieepis.github.io/esp32-kipas-dari-kampus/">episode 4</a>, kipasnya sudah bisa disuruh dari mana saja. Tapi tetap harus ada yang menyuruh, setiap malam.</p>
+<h2 id="cara-yang-sering-dicoba">Cara yang sering dicoba</h2>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Kurangnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colokan dengan pengatur waktu</td>
+<td>jamnya sama setiap hari, dan mengubahnya harus jongkok di dekat colokan</td>
+</tr>
+<tr>
+<td>Membuat halaman pengaturan</td>
+<td>harus membuat pilihan hari, jam mulai, jam selesai, dan pengecualiannya</td>
+</tr>
+<tr>
+<td>Jam ditulis di kode program</td>
+<td>ganti jadwal berarti upload lagi</td>
+</tr>
+<tr>
+<td>AI ditanya terus, "sekarang harus nyala?"</td>
+<td>saldo terpakai terus, dan internet mati berarti kipas ikut bingung</td>
+</tr>
+<tr>
+<td><strong>AI menulis jadwalnya sekali, alat yang menjalankan</strong></td>
+<td>AI cuma dipakai waktu jadwalnya dibuat</td>
+</tr>
+</tbody>
+</table>
+<h2 id="idenya-seperti-jadwal-ronda">Idenya: seperti jadwal ronda</h2>
+<p>Pak RT menulis jadwal ronda <strong>sekali</strong>, lalu ditempel di pos. Malamnya, peronda jalan sendiri. Pak RT tidak perlu dibangunkan.</p>
+<ul>
+<li><strong>AI</strong> itu Pak RT: mengubah kalimat bebas menjadi jadwal yang rapi.</li>
+<li><strong>ESP32-C6</strong> itu peronda: menyimpan jadwalnya, melihat jam, lalu menyalakan kipas.</li>
+</ul>
+<p><img alt="Blok diagram: membuat jadwal memakai AI, menjalankannya tidak" src="gambar/alur.svg" /></p>
+<p>Sebelum jadwalnya ditempel, alatnya <strong>bertanya dulu</strong>. AI bisa salah paham, dan lebih enak ketahuan sekarang daripada jam dua malam.</p>
+<h2 id="yang-akan-kalian-pelajari">Yang akan kalian pelajari</h2>
+<ul>
+<li>menyuruh AI menjawab dalam bentuk yang bisa dibaca program,</li>
+<li>memeriksa jawaban AI sebelum dituruti,</li>
+<li>menyimpan data yang tidak hilang waktu listrik mati,</li>
+<li>mengambil jam dari internet, lalu menghitung jadwal yang melewati tengah malam.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Kapan tidak perlu?</p>
+<p>Jamnya sama setiap hari dan tidak pernah berubah? Colokan dengan pengatur waktu sudah cukup, dan tidak perlu belajar apa-apa.</p>
+</div>
+<p><a class="tombol" href="persiapan/">Mulai dari yang disiapkan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="persiapan/" class="btn btn-neutral float-right" title="Yang disiapkan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-jadwal-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+      <span><a href="persiapan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2027-01-01 08:58:41.298119+00:00
+-->

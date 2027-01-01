@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-jadwal-kalimat/kode-server/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bedah kode server - Jadwal Kalimat Bebas</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bedah kode server";
+        var mkdocs_page_input_path = "kode-server.md";
+        var mkdocs_page_url = "/esp32-jadwal-kalimat/kode-server/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Jadwal Kalimat Bebas
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bedah kode server</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pintu-masuk">1. Pintu masuk</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-mengenali-ya-tanpa-ai">2. Mengenali "ya" tanpa AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-aturan-untuk-ai">3. Aturan untuk AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-bertanya-ke-ai">4. Bertanya ke AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-disaring-sebelum-keluar">5. Disaring sebelum keluar</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mengubah-server">Mengubah server</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Jadwal Kalimat Bebas</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bedah kode server</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bedah-kode-server">Bedah kode server</h1>
+<p>Semuanya ada di satu file, <code>server/Kode.gs</code>. Bahasanya JavaScript. Halaman ini mengikuti perjalanan satu pesan, dari masuk sampai keluar.</p>
+<h2 id="1-pintu-masuk">1. Pintu masuk</h2>
+<p>Setiap alat mengetuk alamat server, Google menjalankan <code>doPost</code>. Pekerjaan sebenarnya ada di <code>layani</code>:</p>
+<pre><code class="language-js">function layani(isi) {
+  let p;
+  try { p = JSON.parse(isi) || {}; } catch (_) { return { galat: &quot;bentuk&quot; }; }
+  if (!kartuCocok(p.alat, p.kartu)) return { galat: &quot;kartu&quot; };
+  if (!rahasia(&quot;ID_PEMILIK&quot;)) return { galat: &quot;pemilik&quot; };
+  if (typeof p.balas === &quot;string&quot; &amp;&amp; p.balas) kirimBalasan(p.balas.slice(0, 600));
+  const pesan = ambilPesan();
+  if (!pesan) return { kosong: true };
+  if (pesan.text.length &gt; 200) return { kipas: &quot;tolak&quot; };
+  const jawab = pesan.text.trim().toLowerCase().replace(/[.!]+$/, &quot;&quot;);
+  for (const kipas in JAWABAN) if (JAWABAN[kipas].includes(jawab)) return { kipas };
+  if (!ambilJatah(p.alat)) return { galat: &quot;jatah&quot; };
+  return tanyaAI(pesan.text);
+}
+</code></pre>
+<p>Bacanya dari atas ke bawah, seperti satpam yang memeriksa berurutan:</p>
+<ol>
+<li>Kirimannya bisa dibaca? Kalau tidak, berhenti.</li>
+<li>Kartunya cocok? Kalau tidak, berhenti. Telegram dan AI belum disentuh sama sekali.</li>
+<li>Alat membawa balasan untuk kalian? Kirimkan dulu.</li>
+<li>Ada pesan baru? Kalau kosong, bilang kosong.</li>
+<li>Pesannya lebih dari 200 huruf? Tolak, supaya saldo tidak habis untuk satu pesan.</li>
+<li>Isinya cuma "ya" atau "tidak"? Jawab langsung, tanpa AI.</li>
+<li>Jatah hari ini masih ada? Baru bertanya ke AI.</li>
+</ol>
+<p><strong>Kenapa AI paling akhir?</strong> Karena cuma langkah itu yang berbayar.</p>
+<h2 id="2-mengenali-ya-tanpa-ai">2. Mengenali "ya" tanpa AI</h2>
+<pre><code class="language-js">const JAWABAN = {                  // dijawab tanpa AI, jadi tidak memakai saldo
+  ya: [&quot;ya&quot;, &quot;iya&quot;, &quot;y&quot;, &quot;ok&quot;, &quot;oke&quot;, &quot;betul&quot;, &quot;benar&quot;],
+  batal: [&quot;tidak&quot;, &quot;nggak&quot;, &quot;gak&quot;, &quot;enggak&quot;, &quot;batal&quot;, &quot;salah&quot;, &quot;jangan&quot;],
+};
+</code></pre>
+<p>Sebelum dicocokkan, pesannya dirapikan: spasi di ujung dibuang, huruf besar dikecilkan, lalu titik dan tanda seru di belakang dihapus. Jadi <code>Ya.</code> dan <code>OKE!</code> juga dikenali.</p>
+<p>Yang dicocokkan <strong>seluruh pesannya</strong>. "gak usah nyala malam ini" tidak dianggap "gak", jadi tetap dibaca AI.</p>
+<h2 id="3-aturan-untuk-ai">3. Aturan untuk AI</h2>
+<p>Ini bagian terpenting. <code>ATURAN</code> dikirim bersama setiap kalimat kalian. Isi pokoknya:</p>
+<pre><code class="language-text">{&quot;kipas&quot;:&quot;jadwal&quot;,&quot;isi&quot;:[{&quot;hari&quot;:[1,2,3,4,5,6,7],&quot;mulai&quot;:&quot;22:00&quot;,&quot;selesai&quot;:&quot;04:30&quot;}]}
+- hari: 1 Senin, 2 Selasa, 3 Rabu, 4 Kamis, 5 Jumat, 6 Sabtu, 7 Minggu. Yang dipakai hari waktu kipas MULAI menyala.
+- Malam Minggu berarti Sabtu malam, jadi 6. Malam Senin berarti Minggu malam, jadi 7. Malam Jumat berarti Kamis malam, jadi 4.
+- &quot;Kecuali&quot; atau &quot;gak usah&quot; berarti hari itu tidak ditulis.
+- Jam memakai bentuk 24 jam. Jam 10 malam 22:00, tengah malam 00:00, subuh 04:30, magrib 18:00.
+</code></pre>
+<p>Ada tiga hal yang bisa kalian tiru untuk proyek lain:</p>
+<ul>
+<li><strong>Beri contoh jawabannya, bukan cuma penjelasannya.</strong> AI meniru bentuk contoh itu.</li>
+<li><strong>Tulis yang gampang salah.</strong> "Malam Minggu" gampang dikira hari Minggu, padahal Sabtu malam.</li>
+<li><strong>Beri jalan keluar.</strong> Ada <code>tolak</code> untuk kalimat yang tidak ada hubungannya, supaya AI tidak menebak.</li>
+</ul>
+<p>Subuh dan magrib di sini jam tetap, bukan jadwal salat di kota kalian. Ubah saja angkanya kalau perlu.</p>
+<h2 id="4-bertanya-ke-ai">4. Bertanya ke AI</h2>
+<pre><code class="language-js">      response_format: { type: &quot;json_object&quot; },
+      temperature: 0,
+      max_tokens: 400,
+      messages: [{ role: &quot;system&quot;, content: ATURAN }, { role: &quot;user&quot;, content: kalimat }],
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>response_format</code></td>
+<td>jawabannya harus JSON, bukan kalimat</td>
+</tr>
+<tr>
+<td><code>temperature: 0</code></td>
+<td>jawabannya sebisa mungkin sama untuk kalimat yang sama</td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td>jawabannya dibatasi, jadi biayanya juga</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>aturan dari kita, lalu kalimat dari kalian</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-disaring-sebelum-keluar">5. Disaring sebelum keluar</h2>
+<pre><code class="language-js">function rapikan(j) {
+  if ([&quot;mati&quot;, &quot;cek&quot;, &quot;sekali&quot;, &quot;lihat&quot;, &quot;hapus&quot;].includes(j.kipas)) return { kipas: j.kipas };
+  if (j.kipas === &quot;jadwal&quot; &amp;&amp; Array.isArray(j.isi) &amp;&amp; j.isi.length &lt;= 6)
+    return { kipas: &quot;jadwal&quot;, isi: j.isi.map((r) =&gt; ({ hari: r.hari.map(Number), mulai: jam(r.mulai), selesai: jam(r.selesai) })) };
+  if (j.kipas === &quot;nyala&quot; &amp;&amp; Number.isInteger(j.menit)) return { kipas: &quot;nyala&quot;, menit: j.menit };
+  return { kipas: &quot;tolak&quot; };
+}
+</code></pre>
+<p>Jawaban AI tidak diteruskan begitu saja. Yang disalin cuma bagian yang kita kenal, dan sisanya dibuang. Tidak ada yang cocok? <code>tolak</code>.</p>
+<h2 id="mengubah-server">Mengubah server</h2>
+<p>Setelah mengubah <code>Kode.gs</code>: <strong>Deploy</strong>, <strong>Manage deployments</strong>, ikon pensil, <strong>New version</strong>, lalu <strong>Deploy</strong>. Alatnya tidak perlu disentuh.</p>
+<p>Sebelum itu, uji dulu di laptop. Perlu Node.js, tapi tidak perlu internet atau kunci:</p>
+<pre><code class="language-bash">node uji/uji_server.mjs
+</code></pre>
+<p><a class="tombol" href="../kode-alat/">Lanjut ke kode alatnya</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../cara-kerja/" class="btn btn-neutral float-left" title="Cara kerjanya"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../kode-alat/" class="btn btn-neutral float-right" title="Bedah kode alat">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-jadwal-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../kode-alat/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

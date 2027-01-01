@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-jadwal-kalimat/kode-alat/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bedah kode alat - Jadwal Kalimat Bebas</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bedah kode alat";
+        var mkdocs_page_input_path = "kode-alat.md";
+        var mkdocs_page_url = "/esp32-jadwal-kalimat/kode-alat/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Jadwal Kalimat Bebas
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bedah kode alat</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-satu-jadwal-tiga-angka">1. Satu jadwal, tiga angka</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-jangan-percaya-jawaban-ai">2. Jangan percaya jawaban AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-sisa-berapa-menit">3. Sisa berapa menit?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-menyalakan-sekali-saja">4. Menyalakan sekali saja</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-tidak-hilang-waktu-listrik-mati">5. Tidak hilang waktu listrik mati</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-mengambil-jam">6. Mengambil jam</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-bertanya-lalu-menunggu-ya">7. Bertanya, lalu menunggu "ya"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-dua-tugas-yang-terpisah">8. Dua tugas yang terpisah</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#menguji-hitungannya-di-laptop">Menguji hitungannya di laptop</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Jadwal Kalimat Bebas</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bedah kode alat</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bedah-kode-alat">Bedah kode alat</h1>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Isinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include/jadwal.h</code></td>
+<td>menyimpan dan menghitung jadwal</td>
+</tr>
+<tr>
+<td><code>include/perintah.h</code></td>
+<td>memeriksa jawaban dari server</td>
+</tr>
+<tr>
+<td><code>src/main.cpp</code></td>
+<td>Wi-Fi, relay, tombol, dan jam</td>
+</tr>
+</tbody>
+</table>
+<p>Dua yang pertama tidak menyentuh pin atau jam. Karena itu keduanya bisa diuji di laptop, tanpa papan.</p>
+<h2 id="1-satu-jadwal-tiga-angka">1. Satu jadwal, tiga angka</h2>
+<pre><code class="language-cpp">struct Rentang {
+  uint8_t hari;     // satu bit per hari, bit 0 = Senin
+  int16_t mulai;    // menit sejak pukul 00.00
+  int16_t selesai;  // lebih kecil dari mulai berarti besoknya
+};
+</code></pre>
+<p><strong>Jam disimpan sebagai menit.</strong> Jam 22.00 menjadi 22 x 60 = 1320, dan jam 04.30 menjadi 4 x 60 + 30 = 270. Satu angka lebih gampang dihitung daripada jam dan menit yang terpisah.</p>
+<p><strong>Hari disimpan sebagai tujuh saklar.</strong> Satu <code>uint8_t</code> punya 8 bit, dan tiap bit bisa 1 atau 0:</p>
+<table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hari</td>
+<td>Minggu</td>
+<td>Sabtu</td>
+<td>Jumat</td>
+<td>Kamis</td>
+<td>Rabu</td>
+<td>Selasa</td>
+<td>Senin</td>
+</tr>
+<tr>
+<td>Semua kecuali Sabtu</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Dua baris ini yang memakainya:</p>
+<pre><code class="language-cpp">      r.hari |= 1 &lt;&lt; (h.as&lt;int&gt;() - 1);
+</code></pre>
+<p>Artinya: nyalakan saklar untuk hari itu. Dikurangi 1 karena AI menghitung dari 1, sedangkan bit dari 0.</p>
+<pre><code class="language-cpp">        if (!(r.hari &gt;&gt; h &amp; 1)) continue;
+</code></pre>
+<p>Artinya: saklar hari itu mati? Lewati.</p>
+<h2 id="2-jangan-percaya-jawaban-ai">2. Jangan percaya jawaban AI</h2>
+<p>"22:00" harus diubah menjadi 1320, tapi bagaimana kalau isinya "25:99" atau "malam"?</p>
+<pre><code class="language-cpp">inline int bacaJam(const char *s) {
+  if (strlen(s) != 5 || s[2] != ':') return -1;
+  for (int i : {0, 1, 3, 4}) if (s[i] &lt; '0' || s[i] &gt; '9') return -1;
+  int jam = (s[0] - '0') * 10 + s[1] - '0', menit = (s[3] - '0') * 10 + s[4] - '0';
+  return jam &lt; 24 &amp;&amp; menit &lt; 60 ? jam * 60 + menit : -1;
+}
+</code></pre>
+<ul>
+<li>Baris pertama: harus 5 huruf, dan yang ketiga titik dua.</li>
+<li>Baris kedua: sisanya harus angka.</li>
+<li>Baris ketiga: <code>'2' - '0'</code> mengubah huruf "2" menjadi angka 2.</li>
+<li>Baris terakhir: jam harus di bawah 24, dan menit di bawah 60.</li>
+</ul>
+<p>Ada yang salah? Hasilnya -1, dan <strong>seluruh</strong> jadwalnya ditolak. Setengah jadwal lebih membingungkan daripada tidak ada jadwal.</p>
+<p>Server sudah menyaring, kenapa diperiksa lagi? Karena yang menggerakkan relay itu alat. Pemeriksaan terakhir harus ada di tempat yang bertindak.</p>
+<h2 id="3-sisa-berapa-menit">3. Sisa berapa menit?</h2>
+<p>Inilah inti programnya, <code>sisaJadwal</code>:</p>
+<pre><code class="language-cpp">      int lama = r.selesai - r.mulai;
+      if (lama &lt;= 0) lama += SEHARI;  // lewat tengah malam
+</code></pre>
+<p>Jadwal 22.00 sampai 04.30: 270 - 1320 = -1050. Hasilnya minus, berarti selesainya besok, jadi ditambah sehari (1440). Lamanya 390 menit, atau 6 jam 30 menit.</p>
+<pre><code class="language-cpp">        int lewat = (kini + total - (h * SEHARI + r.mulai) + 2 * SEMINGGU) % SEMINGGU;
+        if (lewat &lt; lama) { total += lama - lewat; ketemu = true; }
+</code></pre>
+<p><code>kini</code> adalah menit sejak Senin pukul 00.00. <code>lewat</code> adalah sudah berapa menit sejak jadwal itu mulai.</p>
+<p>Contohnya Selasa jam 01.00, untuk jadwal Senin malam:</p>
+<ol>
+<li><code>kini</code> = 1 hari + 1 jam = 1440 + 60 = 1500</li>
+<li>Mulainya Senin 22.00 = 0 + 1320 = 1320</li>
+<li><code>lewat</code> = 1500 - 1320 = 180 menit</li>
+<li>180 lebih kecil dari 390, jadi masih di dalam jadwal</li>
+<li>Sisanya 390 - 180 = <strong>210 menit</strong></li>
+</ol>
+<p><strong>Untuk apa <code>% SEMINGGU</code>?</strong> Supaya Minggu malam bisa menyambung ke Senin pagi. Seminggu itu 10080 menit, dan setelah habis hitungannya kembali ke 0, seperti jarum jam. Ditambah <code>2 * SEMINGGU</code> supaya angkanya tidak minus sebelum dibagi.</p>
+<p><strong>Untuk apa <code>total</code>?</strong> Dua jadwal yang bersambung, misalnya 20.00 sampai 22.00 dan 22.00 sampai 23.00, dihitung menjadi satu. Jadi kipasnya tidak mati lalu menyala lagi.</p>
+<h2 id="4-menyalakan-sekali-saja">4. Menyalakan sekali saja</h2>
+<pre><code class="language-cpp">void ikutiJadwal() {
+  struct tm t;
+  if (!getLocalTime(&amp;t, 0)) return;  // jamnya belum diketahui
+  int hari = (t.tm_wday + 6) % 7;    // Senin = 0
+  int kini = hari * SEHARI + t.tm_hour * 60 + t.tm_min;
+  int sisa = sisaJadwal(jadwal, kini);
+  if (sisa &amp;&amp; !sedangJadwal) {
+    nyalakan(max(1, sisa * 60 - t.tm_sec));
+    Serial.printf(&quot;jadwal: nyala %d menit\n&quot;, sisa);
+  }
+  sedangJadwal = sisa &gt; 0;
+}
+</code></pre>
+<ul>
+<li><strong>Jamnya belum diketahui?</strong> Berhenti di sini. Lebih baik diam daripada menebak.</li>
+<li><strong><code>tm_wday</code> menghitung dari Minggu = 0</strong>, sedangkan kita dari Senin = 0. Ditambah 6 lalu sisa bagi 7 menggesernya.</li>
+<li><strong><code>!sedangJadwal</code></strong> berarti rentangnya baru saja dimasuki. Tanpa ini, kipasnya dinyalakan lagi setiap detik, dan tombol BOOT tidak ada gunanya.</li>
+<li><strong><code>- t.tm_sec</code></strong> mengurangi detik yang sudah lewat, supaya matinya tepat di pergantian menit.</li>
+</ul>
+<p><code>nyalakan</code> sekaligus memasang batas waktu di relay. Jadi matinya tidak menunggu perintah lagi.</p>
+<h2 id="5-tidak-hilang-waktu-listrik-mati">5. Tidak hilang waktu listrik mati</h2>
+<p>Variabel biasa hilang waktu listrik mati. <code>Preferences</code> menyimpannya di flash:</p>
+<pre><code class="language-cpp">void pakaiJadwal(const Jadwal &amp;baru) {
+  jadwal = baru;
+  simpanan.putBytes(&quot;jadwal&quot;, &amp;jadwal, sizeof jadwal);
+  sedangJadwal = false;
+  ikutiJadwal();
+}
+</code></pre>
+<p>Waktu alat menyala, <code>setup</code> membacanya lagi, dan <strong>memeriksanya lagi</strong>:</p>
+<pre><code class="language-cpp">  bool utuh = simpanan.isKey(&quot;jadwal&quot;) &amp;&amp; simpanan.getBytes(&quot;jadwal&quot;, &amp;lama, sizeof lama) == sizeof lama;
+  if (utuh &amp;&amp; lama.jumlah &gt;= 0 &amp;&amp; lama.jumlah &lt;= JADWAL_TERBANYAK &amp;&amp; !jadwalKelamaan(lama)) jadwal = lama;
+</code></pre>
+<p>Ukurannya beda, misalnya karena kalian mengubah <code>struct</code>-nya? Dianggap tidak ada jadwal.</p>
+<h2 id="6-mengambil-jam">6. Mengambil jam</h2>
+<pre><code class="language-cpp">    if (tersambung) configTzTime(ZONA, &quot;time.google.com&quot;, &quot;pool.ntp.org&quot;);  // jam dari internet
+</code></pre>
+<p>Dipanggil setiap Wi-Fi tersambung. Yang kedua cadangan. Awalnya kami memakai <code>id.pool.ntp.org</code>, tapi sering tidak menjawab, jadi alatnya terlambat tahu jam.</p>
+<h2 id="7-bertanya-lalu-menunggu-ya">7. Bertanya, lalu menunggu "ya"</h2>
+<pre><code class="language-cpp">  Jadwal menunggu = draf;
+  draf = Jadwal();  // &quot;ya&quot; cuma berlaku untuk pertanyaan yang baru saja
+</code></pre>
+<p>Setiap pesan masuk, drafnya langsung dikosongkan. Jadi kalau kalian membuat jadwal, lalu mengirim pesan lain, <code>ya</code> sesudahnya tidak lagi memasang jadwal yang sudah terlupakan.</p>
+<pre><code class="language-cpp">    case YA:
+      if (!menunggu.jumlah) return &quot;Tidak ada jadwal yang menunggu jawaban.&quot;;
+      pakaiJadwal(menunggu);
+      return &quot;Jadwal dipakai. &quot; + keadaan();
+</code></pre>
+<h2 id="8-dua-tugas-yang-terpisah">8. Dua tugas yang terpisah</h2>
+<p>Menunggu pesan bisa sampai 20 detik. Kalau jadwalnya dihitung di tempat yang sama, kipasnya bisa terlambat. Jadi ada <code>tungguPesan</code> untuk bertanya ke server, dan <code>loop</code> untuk relay, tombol, dan jadwal.</p>
+<p>Yang boleh menggerakkan relay cuma <code>loop</code>. Penjelasan lengkapnya ada di <a href="https://hendrieepis.github.io/esp32-kipas-dari-kampus/cara-kerja/#kenapa-ada-dua-tugas-di-alat">episode 4</a>.</p>
+<h2 id="menguji-hitungannya-di-laptop">Menguji hitungannya di laptop</h2>
+<p>Setelah program pernah di-build, jalankan ini di Linux:</p>
+<pre><code class="language-bash">g++ -std=c++17 -Wall -I include -I .pio/libdeps/c6/ArduinoJson/src uji/uji.cpp -o /tmp/uji &amp;&amp; /tmp/uji
+</code></pre>
+<p>Menunggu seminggu untuk melihat jadwal hari Minggu itu lama. Di laptop, selesai dalam sekejap.</p>
+<p><a class="tombol" href="../tantangan/">Coba tantangannya</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../kode-server/" class="btn btn-neutral float-left" title="Bedah kode server"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tantangan/" class="btn btn-neutral float-right" title="Tantangan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-jadwal-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../kode-server/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-jadwal-kalimat/tantangan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tantangan - Jadwal Kalimat Bebas</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tantangan";
+        var mkdocs_page_input_path = "tantangan.md";
+        var mkdocs_page_url = "/esp32-jadwal-kalimat/tantangan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Jadwal Kalimat Bebas
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tantangan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-kata-buatan-kalian-sendiri">1. Kata buatan kalian sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-batas-yang-lebih-pendek">2. Batas yang lebih pendek</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-besok-jam-7-nyalain">3. "Besok jam 7 nyalain"</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#di-server">Di server</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#di-includeperintahh">Di include/perintah.h</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#di-srcmaincpp">Di src/main.cpp</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#masih-ada-celahnya">Masih ada celahnya</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Jadwal Kalimat Bebas</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Tantangan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tantangan">Tantangan</h1>
+<p>Dari yang paling mudah. Ketiganya sudah dicoba, dan cara membuktikannya ada di tiap bagian.</p>
+<h2 id="1-kata-buatan-kalian-sendiri">1. Kata buatan kalian sendiri</h2>
+<p>AI tahu "subuh" itu 04:30 karena ditulis di <code>ATURAN</code>. Tambahkan kebiasaan kalian, misalnya jam belajar. Di <code>server/Kode.gs</code>, cari baris yang diakhiri <code>magrib 18:00.</code>, lalu tambahkan di belakangnya:</p>
+<pre><code class="language-text">Jam belajar 19:00 sampai 21:00.
+</code></pre>
+<p>Terbitkan <strong>New version</strong>. Alatnya tidak perlu di-upload.</p>
+<p><strong>Coba buktikan:</strong> kirim <code>hari kerja nyalain pas jam belajar</code>. Alatnya harus bertanya: Senin sampai Jumat, 19.00 sampai 21.00.</p>
+<h2 id="2-batas-yang-lebih-pendek">2. Batas yang lebih pendek</h2>
+<p>Sekarang kipas boleh menyala paling lama 12 jam sekali jalan. Ubah <code>JADWAL_TERLAMA</code> di <code>include/jadwal.h</code> menjadi 300, atau 5 jam, lalu upload.</p>
+<p><strong>Coba buktikan:</strong> jadwal jam 10 malam sampai jam setengah lima pagi ditolak, tapi sampai jam 3 pagi diterima.</p>
+<p>Balasannya masih bilang "Paling lama 12 jam". Cari di <code>src/main.cpp</code>, lalu perbaiki.</p>
+<h2 id="3-besok-jam-7-nyalain">3. "Besok jam 7 nyalain"</h2>
+<p>Ini tantangan dari videonya. Sekarang alatnya menolak, karena cuma mengenal jadwal yang berulang. Coba pikirkan dulu sendiri: <strong>apa saja yang kurang?</strong></p>
+<details>
+<summary>Lihat jawabannya</summary>
+<p>Ada tiga yang kurang:</p>
+<ul>
+<li>AI tidak tahu sekarang hari apa, jadi tidak tahu "besok" itu hari apa,</li>
+<li>jawaban <code>sekali</code> belum membawa jam,</li>
+<li>alat belum punya tempat untuk jadwal yang dibuang setelah dipakai.</li>
+</ul>
+</details>
+<h3 id="di-server">Di server</h3>
+<p>Beri tahu AI waktu sekarang. Di <code>layani</code>, ganti baris <code>return tanyaAI(pesan.text);</code> dengan:</p>
+<pre><code class="language-js">  const kini = Utilities.formatDate(new Date(), &quot;Asia/Jakarta&quot;, &quot;u HH:mm&quot;).split(&quot; &quot;);  // u: 1 Senin sampai 7 Minggu
+  return tanyaAI(&quot;(Sekarang hari &quot; + kini[0] + &quot; jam &quot; + kini[1] + &quot;) &quot; + pesan.text);
+</code></pre>
+<p>Di <code>ATURAN</code>, ganti baris <code>{"kipas":"sekali"}</code> dengan:</p>
+<pre><code class="language-text">{&quot;kipas&quot;:&quot;sekali&quot;,&quot;isi&quot;:[{&quot;hari&quot;:[3],&quot;mulai&quot;:&quot;07:00&quot;,&quot;selesai&quot;:&quot;08:00&quot;}]} kalau waktunya nanti tapi cuma sekali, misalnya besok jam 7 atau nanti malam. Harinya satu saja, dihitung dari waktu sekarang di awal kalimat. Kalau selesainya tidak disebut, satu jam setelah mulai.
+</code></pre>
+<p>Di <code>rapikan</code>, <code>sekali</code> sekarang membawa isi seperti <code>jadwal</code>:</p>
+<pre><code class="language-js">  if ([&quot;mati&quot;, &quot;cek&quot;, &quot;lihat&quot;, &quot;hapus&quot;].includes(j.kipas)) return { kipas: j.kipas };
+  if ([&quot;jadwal&quot;, &quot;sekali&quot;].includes(j.kipas) &amp;&amp; Array.isArray(j.isi) &amp;&amp; j.isi.length &lt;= 6)
+    return { kipas: j.kipas, isi: j.isi.map((r) =&gt; ({ hari: r.hari.map(Number), mulai: jam(r.mulai), selesai: jam(r.selesai) })) };
+</code></pre>
+<h3 id="di-includeperintahh">Di <code>include/perintah.h</code></h3>
+<p>Hapus <code>{"sekali", SEKALI},</code> dari daftar <code>POLOS</code>, lalu ganti bagian <code>jadwal</code> menjadi:</p>
+<pre><code class="language-cpp">  bool sekali = !strcmp(kipas, &quot;sekali&quot;);
+  if (sekali || !strcmp(kipas, &quot;jadwal&quot;)) {
+    if (bacaJadwal(j[&quot;isi&quot;], p.jadwal)) p.aksi = jadwalKelamaan(p.jadwal) ? KELAMAAN : sekali ? SEKALI : JADWAL;
+    return p;
+  }
+</code></pre>
+<h3 id="di-srcmaincpp">Di <code>src/main.cpp</code></h3>
+<p>Tambahkan tempatnya, di atas <code>Jadwal jadwal, draf;</code>:</p>
+<pre><code class="language-cpp">Jadwal sekali;              // dipakai satu kali, lalu dibuang
+bool drafSekali = false, sedangSekali = false;
+</code></pre>
+<p>Di akhir <code>ikutiJadwal</code>, setelah <code>sedangJadwal = sisa &gt; 0;</code>:</p>
+<pre><code class="language-cpp">  int sisaSekali = sisaJadwal(sekali, kini);
+  if (sisaSekali &amp;&amp; !sedangSekali) nyalakan(max(1, sisaSekali * 60 - t.tm_sec));
+  if (!sisaSekali &amp;&amp; sedangSekali) {  // sudah lewat, jangan diulang minggu depan
+    sekali = Jadwal();
+    simpanan.putBytes(&quot;sekali&quot;, &amp;sekali, sizeof sekali);
+  }
+  sedangSekali = sisaSekali &gt; 0;
+</code></pre>
+<p>Di <code>jalankan</code>, hapus baris <code>case SEKALI</code> yang lama, lalu ganti awal <code>case JADWAL</code>:</p>
+<pre><code class="language-cpp">    case SEKALI:
+    case JADWAL:
+      drafSekali = p.aksi == SEKALI;
+      draf = p.jadwal;
+</code></pre>
+<p>Di <code>case YA</code>, ganti <code>pakaiJadwal(menunggu);</code> dengan:</p>
+<pre><code class="language-cpp">      if (drafSekali) {
+        sekali = menunggu;
+        simpanan.putBytes(&quot;sekali&quot;, &amp;sekali, sizeof sekali);
+        sedangSekali = false;
+        ikutiJadwal();
+      } else pakaiJadwal(menunggu);
+</code></pre>
+<p>Ganti <code>case HAPUS</code>, supaya yang sekali jalan ikut terhapus:</p>
+<pre><code class="language-cpp">    case HAPUS:
+      sekali = Jadwal();
+      simpanan.putBytes(&quot;sekali&quot;, &amp;sekali, sizeof sekali);
+      pakaiJadwal(Jadwal());
+      return &quot;Jadwal dihapus. &quot; + keadaan();
+</code></pre>
+<p>Terakhir, di <code>setup</code>, sebelum <code>WiFi.begin</code>:</p>
+<pre><code class="language-cpp">  if (simpanan.isKey(&quot;sekali&quot;)) simpanan.getBytes(&quot;sekali&quot;, &amp;sekali, sizeof sekali);
+</code></pre>
+<p>Upload alatnya, lalu terbitkan <strong>New version</strong> di server. Kalau cuma salah satu, "besok" belum dimengerti.</p>
+<p><strong>Coba buktikan:</strong> kirim <code>besok jam 7 pagi nyalain</code>. Alatnya harus bertanya dengan nama hari besok, 07.00 sampai 08.00.</p>
+<h3 id="masih-ada-celahnya">Masih ada celahnya</h3>
+<p>Alatnya mencatat <strong>hari</strong>, bukan tanggal. Kalau listriknya mati sepanjang jam 7 sampai jam 8, jadwalnya tidak sempat dibuang, lalu kipasnya menyala <strong>minggu depan</strong>.</p>
+<p>Bisa memperbaikinya? Petunjuk: simpan juga kapan jadwal itu harus kedaluwarsa, memakai <code>time(NULL)</code>.</p>
+<p>Satu lagi: karena AI sekarang tahu jam, "aku pulang sejam lagi, gerah banget" kadang dibaca sebagai perintah untuk nanti, bukan sekarang. Menurut kalian, mana yang lebih masuk akal? Tulis pilihan kalian di <code>ATURAN</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../kode-alat/" class="btn btn-neutral float-left" title="Bedah kode alat"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../masalah/" class="btn btn-neutral float-right" title="Kalau ada masalah">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-jadwal-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../kode-alat/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
